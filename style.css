@@ -1,0 +1,92 @@
+/* Columns of buttons between the text field and the send buttons. */
+#mb_bar {
+    order: 3;
+    align-self: flex-end;
+    flex-shrink: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--mb-rows, 1), auto);
+    gap: max(0px, var(--mb-gap, 1px));
+    /* Room for the last button when negative spacing makes them overlap. */
+    padding: 0 calc(-1 * min(0px, var(--mb-gap, 1px))) calc(-1 * min(0px, var(--mb-gap, 1px))) 0;
+    align-content: center;
+    margin: 0 2px;
+    min-height: var(--bottomFormBlockSize);
+}
+#mb_bar:empty {
+    display: none;
+}
+#mb_bar .mb-btn {
+    position: relative;
+    margin: 0 min(0px, var(--mb-gap, 1px)) min(0px, var(--mb-gap, 1px)) 0;
+    width: calc(var(--mb-size, 12px) + 4px);
+    height: var(--mb-size, 12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--mb-size, 12px) * 0.75);
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.5;
+    filter: grayscale(0.6);
+}
+#mb_bar .mb-btn:hover,
+#mb_bar .mb-btn:focus-visible {
+    opacity: 1;
+}
+#mb_bar .mb-btn.mb-active {
+    z-index: 1;
+    opacity: 1;
+    filter: none;
+    border-color: var(--SmartThemeQuoteColor);
+}
+.mb-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.mb-row .mb-model {
+    flex: 1;
+    min-width: 0;
+}
+.mb-row .mb-btn {
+    cursor: pointer;
+    padding: 0 5px;
+}
+.mb-row .mb-pick {
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 5px;
+    min-width: 2.4em;
+    text-align: center;
+}
+.mb-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: 5px;
+}
+.mb-picker .mb-btn {
+    width: 2em;
+    text-align: center;
+    cursor: pointer;
+}
+
+.mb-drag {
+    cursor: grab;
+    padding: 0 3px;
+    touch-action: none;
+}
+.mb-row.mb-off .mb-drag,
+.mb-row.mb-off .mb-pick,
+.mb-row.mb-off .mb-model {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+/* The hovered button comes to the front of an overlapping stack. */
+#mb_bar .mb-btn:hover,
+#mb_bar .mb-btn:focus-visible {
+    z-index: 2;
+}
